@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/25"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.template.ui.ReportController"
+            style="-fx-background-color: #121212; -fx-font-family: 'Arial';">
+
+    <!-- HEADER -->
+    <top>
+        <StackPane style="-fx-background-color: #1f1f1f; -fx-padding: 25;">
+            <Label text="GENERATED REPORTS"
+                   style="-fx-text-fill: #00e5ff; -fx-font-size: 26px; -fx-font-weight: bold;"/>
+        </StackPane>
+    </top>
+
+    <!-- CENTER CARD -->
+    <center>
+        <StackPane style="-fx-padding: 35;">
+            <VBox spacing="20"
+                  style="-fx-background-color: #1e1e1e;
+                         -fx-padding: 30;
+                         -fx-background-radius: 18;
+                         -fx-border-color: #333333;
+                         -fx-border-radius: 18;">
+
+                <!-- SEPARATED BUTTONS -->
+                <BorderPane>
+
+                    <left>
+                        <Button text="Import CSV"
+                                fx:id="importCsvButton"
+                                onAction="#importCsv"
+                                style="-fx-background-color: #40c4ff;
+                                       -fx-text-fill: white;
+                                       -fx-font-size: 15px;
+                                       -fx-padding: 10 22;
+                                       -fx-background-radius: 25;"/>
+                    </left>
+
+                    <right>
+                        <Button text="Export CSV"
+                                fx:id="exportCsvButton"
+                                onAction="#exportCsv"
+                                style="-fx-background-color: #7c4dff;
+                                       -fx-text-fill: white;
+                                       -fx-font-size: 15px;
+                                       -fx-padding: 10 22;
+                                       -fx-background-radius: 25;"/>
+                    </right>
+
+                </BorderPane>
+
+                <!-- TABLE -->
+                <TableView fx:id="reportTable"
+                           prefHeight="380"
+                           style="-fx-background-color: #1e1e1e;
+                                  -fx-control-inner-background: #1e1e1e;
+                                  -fx-table-cell-border-color: #333333;
+                                  -fx-font-size: 14px;
+                                  -fx-font-family: 'Arial';">
+
+                    <columns>
+                        <TableColumn fx:id="reportIdColumn" text="ID" prefWidth="100"/>
+                        <TableColumn fx:id="reportNameColumn" text="Name" prefWidth="160"/>
+                        <TableColumn fx:id="reportProgrammeColumn" text="Programme" prefWidth="130"/>
+                        <TableColumn fx:id="reportLevelColumn" text="Level" prefWidth="80"/>
+                        <TableColumn fx:id="reportGpaColumn" text="GPA" prefWidth="80"/>
+                        <TableColumn fx:id="reportStatusColumn" text="Status" prefWidth="100"/>
+                    </columns>
+
+                </TableView>
+
+            </VBox>
+        </StackPane>
+    </center>
+
+</BorderPane>
